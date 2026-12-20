@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intraoral radiology – احفظ الصور</title>
+<meta name="claude:search" content="A study page for dental intraoral radiography: technique errors and normal periapical radiographic anatomy. Each radiograph has a short Arabic explanation and a recognition tip. Includes a study list, flashcards, a multiple-choice image quiz and the lecture's self-test slides. Looks like an X-ray viewing lightbox.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=IBM+Plex+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3f6,#0b1820);--card:light-dark(#fff,#13252f);--ink:light-dark(#0b1820,#e9f2f6);--mute:light-dark(#4d6470,#9fb6c1);--line:light-dark(#d3dfe5,#23404e);--film:#0b1820;--acc:#ff5a4e;--ok:#1f9d6b;--tip:light-dark(#fff3d6,#2b2614);--tipink:light-dark(#6b4b00,#f2d58a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,system-ui,sans-serif;overflow-x:clip}
+.en{font-family:"IBM Plex Sans",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--film);color:#e9f2f6;padding:22px 0 0}
+header h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.15;font-weight:800}
+header p{margin:6px 0 14px;color:#9fb6c1;font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px}
+.tabs button{flex:none;background:#13252f;color:#cfe1e9;border-color:#23404e}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.bar .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bar button{min-height:38px;padding:4px 12px;font-size:14px}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar .sp{flex:1}
+.bar .stat{font-size:14px;color:var(--mute)}
+</style>
+<header><div class="wrap">
+<h1>أشعة داخل الفم: احفظ الصور</h1>
+<p>Technique errors + Periapical anatomy + Lab spotting sheet — كل صورة ومعاها شرحها</p>
+<nav class="tabs" id="tabs">
+<button data-v="study" aria-pressed="true">ذاكر</button>
+<button data-v="flash" aria-pressed="false">فلاش كاردز</button>
+<button data-v="quiz" aria-pressed="false">كويز</button>
+<button data-v="todo" aria-pressed="false">اللي لسه</button>
+<button data-v="cmp" aria-pressed="false">متتلخبطش</button>
+<button data-v="self" aria-pressed="false">Self-test المحاضرة</button>
+</nav>
+</div></header>
+<div class="bar"><div class="wrap">
+<button data-d="all" aria-pressed="true">الكل</button>
+<button data-d="errors" aria-pressed="false">Technique errors</button>
+<button data-d="anatomy" aria-pressed="false">Anatomy</button>
+<button data-d="lab" aria-pressed="false">شيت اللاب</button>
+<span class="sp"></span><span class="stat" id="stat"></span>
+</div></div>
+
+<style>
+main{padding:16px 0 60px}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 14px}
+.toc a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+h2{font-size:clamp(22px,5vw,30px);line-height:1.2;margin:28px 0 4px}
+h2 small{display:block;font-size:15px;color:var(--mute);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#000}
+.shots img{flex:none;width:100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in;display:block}
+.c .b{padding:12px 14px 14px}
+.c h3{margin:0 0 4px;font-size:17px;line-height:1.3}
+.c p{margin:0;font-size:15.5px}
+.tip{margin-top:10px!important;background:var(--tip);color:var(--tipink);border-radius:10px;padding:8px 10px;font-size:14.5px!important}
+.more{font-size:13px;color:var(--mute);margin-top:6px}
+.known{font-size:13px;color:var(--ok);font-weight:700}
+p.en{text-align:left}.c p.ar,.ans p.ar{margin-top:6px;color:var(--mute);font-size:15px;text-align:right;direction:rtl}.tip{margin-top:10px;background:var(--tip);color:var(--tipink);border-radius:10px;padding:8px 10px;font-size:14.5px}.tip p{margin:0!important}.tip p+p{margin-top:4px!important;color:var(--tipink)!important}
+.mk{display:flex;gap:8px;margin-top:12px}.mk button{flex:1;font-weight:700}
+.mk [data-k="1"][aria-pressed=true]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mk [data-k="0"][aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.c.done{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 14px}.pair h3{margin:0 0 8px;font-size:18px;text-align:left}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.two figure{margin:0;background:#000;border-radius:10px;overflow:hidden}.two img{width:100%;aspect-ratio:1;object-fit:contain;display:block;cursor:zoom-in}.two figcaption{color:#e9f2f6;font-size:13px;padding:6px 8px;text-align:left}
+.pair summary,.hintb{cursor:pointer;font-weight:700;margin-top:10px;min-height:44px;display:flex;align-items:center}.pair ul{text-align:left;padding-inline-start:18px;margin:6px 0}.pair p.ar{color:var(--mute);margin:4px 0 0}
+.hint{background:var(--tip);color:var(--tipink);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+.lab{margin:4px 0 8px;padding-inline-start:18px;font-size:14.5px;text-align:left}.lab li{margin:2px 0}
+</style>
+<main class="wrap">
+<section id="study"></section>
+
+<style>
+#flash,#quiz,#self{display:none}
+.fc{max-width:640px;margin:0 auto}
+.fc .film{background:#000;border-radius:16px;overflow:hidden}
+.fc .film img{width:100%;max-height:62vh;object-fit:contain;display:block}
+.fc .dots{display:flex;gap:6px;justify-content:center;padding:6px;background:#000}
+.fc .dots button{min-height:30px;padding:2px 10px;font-size:13px;background:#13252f;color:#cfe1e9;border-color:#23404e}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.ans h3{margin:0 0 4px;font-size:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1 1 140px;font-weight:700}
+.big{background:var(--acc);color:#fff;border-color:var(--acc)}
+.good{background:var(--ok);color:#fff;border-color:var(--ok)}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 12px}
+.meter i{display:block;height:100%;background:var(--ok);width:0}
+.small{font-size:14px;color:var(--mute)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:start;min-height:50px;font-size:15px}
+.opts .right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts .wrong{background:var(--acc);color:#fff;border-color:var(--acc)}
+</style>
+<section id="flash"></section>
+<section id="quiz"></section>
+<section id="self"></section>
+<section id="todo" style="display:none"></section>
+<section id="cmp" style="display:none"></section>
+</main>
+
+<style>
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;z-index:20;overflow:auto;touch-action:pinch-zoom}
+#zoom img{display:block;width:100%;min-height:100%;object-fit:contain}
+#zoom button{position:fixed;top:12px;left:12px;background:#13252f;color:#fff;border-color:#23404e}
+</style>
+<div id="zoom" role="dialog" aria-label="تكبير الصورة"><button id="zx">✕ قفل</button><img alt=""></div>
+
+<script src="imgs1.js"></script><script src="imgs2.js"></script><script src="imgs3.js"></script><script src="imgs4.js"></script><script src="imgs5.js"></script><script src="data.js"></script><script>{const R=v=>typeof v==='string'?(window.IMG[v]||v):Array.isArray(v)?v.map(R):(v&&typeof v==='object')?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,R(x)])):v;CARDS=R(CARDS);SELF=R(SELF);PAIRS=R(PAIRS);}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={v:'study',d:'all',known:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('ior-study')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ior-study',JSON.stringify(st))}catch(e){}const s=document.getElementById('stat');if(s){const p=fpool();s.textContent=`حافظ ${p.filter(c=>st.known[c.id]).length} من ${p.length}`}};
+const pool=()=>CARDS.filter(c=>st.d==='all'||c.d===st.d);
+const fpool=()=>pool().filter(c=>c.fc);
+const secT=k=>SECS.find(s=>s.k===k);
+const tip=c=>(c.lab?`<ul class="lab en">${c.lab.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'')+(c.tip||c.ta?`<div class="tip">${c.tip?`<p class="en">💡 Tip: ${esc(c.tip)}</p>`:''}${c.ta?`<p class="ar">💡 ${esc(c.ta)}</p>`:''}</div>`:'');
+
+function study(){
+  const ss=SECS.filter(s=>st.d==='all'||s.d===st.d);
+  $('#study').innerHTML=`<nav class="toc">${ss.map(s=>`<a href="#s-${s.k}">${esc(s.t1)}</a>`).join('')}</nav>`+
+  ss.map(s=>`<h2 id="s-${s.k}"><span dir="auto">${esc(s.t1)}</span><small dir="auto">${esc(s.t2)}</small></h2>
+  <div class="grid">${CARDS.filter(c=>c.s===s.k).map(c=>`<article class="c${st.known[c.id]?' done':''}">
+   <div class="shots">${c.img.map(u=>`<img loading="lazy" src="${u}" alt="${esc(c.t)}">`).join('')}</div>
+   <div class="b"><h3 class="en">${esc(c.t)}</h3>${tip(c)}<p class="en">${esc(c.x)}</p><p class="ar">${esc(c.xa)}</p>
+   ${c.img.length>1?`<div class="more">← اسحب للصور التانية (${c.img.length})</div>`:''}
+   <div class="mk" data-id="${c.id}"><button data-k="1" aria-pressed="${!!st.known[c.id]}">✓ حفظتها</button><button data-k="0" aria-pressed="${!st.known[c.id]}">لسه</button></div></div></article>`).join('')}</div>`).join('');
+}
+
+let fq=[],fi=0,fShow=false,fImg=0,fHint=false;
+function fBuild(){const p=fpool();const weak=p.filter(c=>!st.known[c.id]);fq=shuffle(weak.length?weak:p);fi=0;fShow=false;fImg=0}
+function flash(){
+  const p=fpool();const k=p.filter(c=>st.known[c.id]).length;
+  if(!fq.length||fi>=fq.length){if(fi>=fq.length&&fq.length){ $('#flash').innerHTML=`<div class="fc"><div class="ans"><h3>خلصت الدورة 👏</h3><p>حافظ ${k} من ${p.length}.</p><div class="row"><button class="big" id="fr">دورة جديدة (اللي لسه مش حافظها)</button><button id="fz">صفّر الحفظ وابدأ من الأول</button></div></div></div>`;
+    $('#fr').onclick=()=>{fBuild();flash()};$('#fz').onclick=()=>{p.forEach(c=>delete st.known[c.id]);save();fBuild();flash()};return}
+    fBuild()}
+  const c=fq[fi];
+  $('#flash').innerHTML=`<div class="fc"><div class="small">كارت ${fi+1} من ${fq.length} · حافظ ${k}/${p.length}</div><div class="meter"><i style="width:${p.length?k/p.length*100:0}%"></i></div>
+  <div class="film"><img src="${c.img[fImg]}" alt="صورة أشعة" id="fimg">${c.img.length>1?`<div class="dots">${c.img.map((_,i)=>`<button data-i="${i}">${i+1}</button>`).join('')}</div>`:''}</div>
+  ${fShow?`<div class="ans"><div class="small">${esc(secT(c.s).t1)}</div><h3 class="en">${esc(c.t)}</h3>${tip(c)}<p class="en">${esc(c.x)}</p><p class="ar">${esc(c.xa)}</p>
+   <div class="row"><button class="good" id="fy">✓ عارفها</button><button class="big" id="fn">✗ لسه</button></div></div>`
+  :`${fHint?`<div class="hint">تلميح: <b dir="auto">${esc(secT(c.s).t1)}</b><br><span>بص على: مكانها في الصورة، لونها (أبيض radiopaque ولا أسود radiolucent)، وشكلها.</span></div>`:''}<div class="row"><button class="big" id="fs">اظهر الإجابة</button>${fHint?'':'<button id="fh">تلميح</button>'}<button id="fk">تخطي</button></div>`}</div>`;
+  $('#fimg').onclick=()=>zoom(c.img[fImg]);
+  document.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{fImg=+b.dataset.i;flash()});
+  if(fShow){$('#fy').onclick=()=>{st.known[c.id]=1;save();next()};$('#fn').onclick=()=>{delete st.known[c.id];save();fq.push(c);next()}}
+  else{if($('#fh'))$('#fh').onclick=()=>{fHint=true;flash()};$('#fs').onclick=()=>{fShow=true;flash()};$('#fk').onclick=()=>{fq.push(c);next()}}
+}
+function next(){fi++;fShow=false;fImg=0;fHint=false;flash();window.scrollTo({top:$('main').offsetTop-60})}
+
+let qz=null;
+function qNew(){const p=fpool().filter(c=>c.q);const q=shuffle(p).slice(0,Math.min(10,p.length));qz={q,i:0,score:0,pick:null}}
+function quiz(){
+  if(!qz)qNew();
+  if(qz.i>=qz.q.length){$('#quiz').innerHTML=`<div class="fc"><div class="ans"><h3>نتيجتك: ${qz.score} / ${qz.q.length}</h3><p>${qz.score>=qz.q.length*.8?'ممتاز، كمّل كده':'راجع الصور اللي غلطت فيها في "ذاكر" وجرب تاني'}.</p><div class="row"><button class="big" id="qa">كويز جديد</button></div></div></div>`;$('#qa').onclick=()=>{qNew();quiz()};return}
+  const c=qz.q[qz.i];
+  if(!qz.opts){const same=fpool().filter(x=>x.q&&x.d===c.d&&x.s.slice(0,2)===c.s.slice(0,2)&&x.t!==c.t);if(same.length<3)same.push(...fpool().filter(x=>x.q&&x.d===c.d&&x.t!==c.t&&!same.includes(x)));qz.opts=shuffle([c,...shuffle(same).filter((x,i,a)=>a.findIndex(y=>y.t===x.t)===i).slice(0,3)])}
+  const done=qz.pick!==null;
+  $('#quiz').innerHTML=`<div class="fc"><div class="small">سؤال ${qz.i+1} من ${qz.q.length} · الدرجة ${qz.score}</div><div class="meter"><i style="width:${qz.i/qz.q.length*100}%"></i></div>
+  <div class="film"><img src="${c.img[0]}" alt="صورة أشعة" id="qimg"></div>
+  <p style="margin:12px 0 0;font-weight:700">إيه اللي في الصورة دي؟</p>
+  <div class="opts">${qz.opts.map((o,i)=>`<button class="en ${done?(o===c?'right':(i===qz.pick?'wrong':'')):''}" data-i="${i}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
+  ${done?`<div class="ans">${tip(c)}<p class="en">${esc(c.x)}</p><p class="ar">${esc(c.xa)}</p><div class="row"><button class="big" id="qn">التالي</button></div></div>`:''}</div>`;
+  $('#qimg').onclick=()=>zoom(c.img[0]);
+  if(!done)document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{qz.pick=+b.dataset.i;if(qz.opts[qz.pick]===c){qz.score++;st.known[c.id]=1;save()}quiz()});
+  else $('#qn').onclick=()=>{qz.i++;qz.pick=null;qz.opts=null;quiz()};
+}
+
+function self(){
+  $('#self').innerHTML=`<p class="small">دي سلايدات "Identify the structures" اللي في آخر ملف الـ anatomy. الإجابات من شيت اللاب (Part 3). حاول الأول وبعدين افتح الإجابة.</p>
+  <div class="grid">${SELF.map(s=>`<article class="c"><div class="shots"><img loading="lazy" src="${s.img}" alt="Slide ${s.n}"></div>
+  <div class="b"><h3 class="en">Slide #${s.n}</h3><p class="en">${esc(s.q)}</p>
+  ${s.a?`<details><summary style="cursor:pointer;margin-top:8px;font-weight:700">اظهر الإجابة</summary><p class="tip">${esc(s.a)}</p></details>`:'<p class="more">مفيش إجابة في الملف—حاول تحلها بنفسك من "ذاكر".</p>'}</div></article>`).join('')}</div>`;
+}
+
+function todo(){const p=fpool().filter(c=>!st.known[c.id]);$('#todo').innerHTML=p.length?`<p class="small">${p.length} صورة لسه ما علّمتش عليها "حفظتها". علّم عليها من هنا وهتختفي من القايمة لما تفتحها تاني.</p><div class="grid">${p.map(c=>`<article class="c"><div class="shots">${c.img.map(u=>`<img loading="lazy" src="${u}" alt="${esc(c.t)}">`).join('')}</div><div class="b"><div class="small">${esc(secT(c.s).t1)}</div><h3 class="en">${esc(c.t)}</h3>${tip(c)}<p class="en">${esc(c.x)}</p><p class="ar">${esc(c.xa)}</p><div class="mk" data-id="${c.id}"><button data-k="1" aria-pressed="false">✓ حفظتها</button><button data-k="0" aria-pressed="true">لسه</button></div></div></article>`).join('')}</div>`:'<div class="ans"><h3>حافظ كل حاجة 👏</h3><p>جرّب الكويز.</p></div>'}
+function cmp(){const by=id=>CARDS.find(c=>c.id===id);
+  $('#cmp').innerHTML=`<p class="small">الصور اللي بتتلخبط مع بعض في الـ spotting، جنب بعض. بص على الصورتين، حاول تقول الفرق، وبعدين افتح الفرق.</p>`+PAIRS.map((p,i)=>{const A=by(p.a),B=by(p.b);return `<article class="pair"><h3 class="en">${esc(p.t)}</h3>
+  <div class="two">${[A,B].map(c=>`<figure><img loading="lazy" src="${c.img[0]}" alt="${esc(c.t)}"><figcaption class="en">${esc(c.t)}</figcaption></figure>`).join('')}</div>
+  <details><summary>اظهر الفرق</summary><ul class="en">${p.en.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="ar">${esc(p.ar)}</p></details></article>`}).join('');
+  document.querySelectorAll('.pair img').forEach(im=>im.onclick=()=>zoom(im.src));
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function zoom(u){$('#zoom img').src=u;$('#zoom').style.display='block'}
+$('#zx').onclick=()=>$('#zoom').style.display='none';
+$('#zoom').onclick=e=>{if(e.target.id==='zoom')$('#zoom').style.display='none'};
+document.addEventListener('click',e=>{const i=e.target.closest('.shots img');if(i)zoom(i.src);const b=e.target.closest('.mk button');if(b){const m=b.parentElement,id=m.dataset.id,k=b.dataset.k==='1';if(k)st.known[id]=1;else delete st.known[id];save();m.children[0].setAttribute('aria-pressed',k);m.children[1].setAttribute('aria-pressed',!k);m.closest('.c').classList.toggle('done',k)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').style.display='none'});
+
+function render(){
+  for(const v of['study','flash','quiz','self','todo','cmp'])$('#'+v).style.display=v===st.v?'block':'none';
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.v));
+  document.querySelectorAll('.bar [data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===st.d));
+  document.querySelector('.bar').style.display=(st.v==='self'||st.v==='cmp')?'none':'';
+  const p=fpool();$('#stat').textContent=`حافظ ${p.filter(c=>st.known[c.id]).length} من ${p.length}`;
+  ({study,flash,quiz,self,todo,cmp})[st.v]();
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{st.v=b.dataset.v;save();render()});
+document.querySelectorAll('.bar [data-d]').forEach(b=>b.onclick=()=>{st.d=b.dataset.d;save();fq=[];qz=null;render()});
+render();
+}
+</script>
+</body>
+</html>
